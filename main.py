@@ -20,6 +20,8 @@ def destination_file():
 def copy_entry():
     with open(source_file(), "rb") as reader:
         contents = reader.read()
+    if not contents.strip():
+        sys.exit("entry.txt is empty, refusing to write an empty entry")
     destination = destination_file()
     directory = os.path.dirname(destination)
     if directory:
